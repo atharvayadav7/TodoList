@@ -1,0 +1,112 @@
+.taskListContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 600px;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--border-width) solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-mono), monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  font-weight: bold;
+  margin: 0;
+}
+
+.taskCount {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-spice);
+}
+
+.inputGroup {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.taskInput {
+  flex: 1;
+}
+
+.addBtn {
+  padding: 0.75rem 1.5rem;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.emptyState {
+  font-family: var(--font-mono), monospace;
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+  border: var(--border-width) dashed var(--border-color);
+}
+
+.taskItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--bg-primary);
+  border: var(--border-width) solid var(--border-color);
+}
+
+.checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width) solid var(--border-color);
+  background-color: transparent;
+  cursor: pointer;
+  font-family: var(--font-mono), monospace;
+  font-weight: bold;
+  color: var(--text-primary);
+  padding: 0;
+}
+
+.checkbox.checked {
+  background-color: var(--accent-spice);
+  border-color: var(--accent-spice);
+  color: white;
+}
+
+.taskText {
+  flex: 1;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.completedText {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.deleteBtn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--accent-spice);
+  border-color: var(--accent-spice);
+}
+
+.deleteBtn:hover {
+  background-color: var(--accent-spice);
+  color: white;
+}

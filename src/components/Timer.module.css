@@ -1,0 +1,50 @@
+.timerContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 400px;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--border-width) solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-mono), monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  font-weight: bold;
+  margin: 0;
+}
+
+.modeToggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.display {
+  font-family: var(--font-mono), monospace;
+  font-size: 5rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--accent-spice);
+  text-shadow: 4px 4px 0px var(--border-color);
+  line-height: 1;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+}
+
+.controlBtn {
+  flex: 1;
+  font-size: 1.1rem;
+  padding: 0.75rem;
+}

@@ -1,0 +1,108 @@
+:root {
+  /* Dune Theme Colors */
+  --bg-primary: #e6dac3; /* Deep sand */
+  --bg-secondary: #f2ebd9; /* Lighter sand */
+  --bg-tertiary: #d7c9ad; /* Darker sand for hover */
+  --text-primary: #1a1a1a; /* Obsidian */
+  --text-secondary: #4a4a4a;
+  --accent-spice: #d95c14; /* Spice Orange */
+  --accent-spice-hover: #b84c0f;
+  --accent-sun: #F2C272;
+  --border-color: #1a1a1a;
+
+  /* Boxy Dimensions */
+  --border-width: 2px;
+  --box-shadow: 4px 4px 0px var(--border-color);
+  --box-shadow-hover: 2px 2px 0px var(--border-color);
+  --box-shadow-active: 0px 0px 0px var(--border-color);
+
+  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #111110;
+    --bg-secondary: #1a1a19;
+    --bg-tertiary: #2a2a28;
+    --text-primary: #e6dac3;
+    --text-secondary: #a39b8a;
+    --accent-spice: #e06c28;
+    --accent-spice-hover: #f28546;
+    --border-color: #e6dac3;
+    --box-shadow: 4px 4px 0px var(--border-color);
+    --box-shadow-hover: 2px 2px 0px var(--border-color);
+    --box-shadow-active: 0px 0px 0px var(--border-color);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Boxy Utilities */
+.boxy-container {
+  background-color: var(--bg-secondary);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--box-shadow);
+  padding: 1.5rem;
+}
+
+.boxy-button {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--box-shadow);
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.1s ease-in-out;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.boxy-button:hover {
+  background-color: var(--bg-tertiary);
+  transform: translate(2px, 2px);
+  box-shadow: var(--box-shadow-hover);
+}
+
+.boxy-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: var(--box-shadow-active);
+}
+
+.boxy-button.primary {
+  background-color: var(--accent-spice);
+  color: #fff;
+}
+
+.boxy-button.primary:hover {
+  background-color: var(--accent-spice-hover);
+}
+
+.boxy-input {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-color);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono), monospace;
+  outline: none;
+}
+
+.boxy-input:focus {
+  background-color: var(--bg-secondary);
+  box-shadow: var(--box-shadow-hover);
+}
