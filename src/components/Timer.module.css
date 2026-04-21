@@ -2,24 +2,22 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  max-width: 400px;
   width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 320px;
+  justify-content: space-between;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: var(--border-width) solid var(--border-color);
-  padding-bottom: 1rem;
 }
 
 .title {
-  font-family: var(--font-mono), monospace;
-  font-size: 1.25rem;
-  letter-spacing: 0.1em;
-  font-weight: bold;
-  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .modeToggle {
@@ -27,24 +25,38 @@
   gap: 0.5rem;
 }
 
+.smallPill {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.displayWrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .display {
-  font-family: var(--font-mono), monospace;
-  font-size: 5rem;
+  font-size: 4rem;
   font-weight: 700;
   text-align: center;
-  padding: 2rem 0;
-  color: var(--accent-spice);
-  text-shadow: 4px 4px 0px var(--border-color);
+  color: var(--text-on-dark);
   line-height: 1;
 }
 
 .controls {
   display: flex;
   gap: 1rem;
+  align-items: center;
 }
 
 .controlBtn {
   flex: 1;
-  font-size: 1.1rem;
-  padding: 0.75rem;
+  font-size: 1.25rem;
+  height: 48px;
+}
+
+.resetBtn {
+  flex-shrink: 0;
 }
