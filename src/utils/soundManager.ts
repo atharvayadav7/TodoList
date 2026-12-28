@@ -7,7 +7,7 @@ class SoundManager {
   private getContext() {
     if (typeof window === 'undefined') return null;
     if (!this.ctx) {
-      this.ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+      this.ctx = new AudioContext();
     }
     return this.ctx;
   }
@@ -63,7 +63,7 @@ class SoundManager {
     const freqs = [440, 554.37, 659.25, 880]; // A4, C#5, E5, A5 (A major)
     let time = ctx.currentTime;
     
-    freqs.forEach((freq, i) => {
+    freqs.forEach((freq) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       
@@ -89,14 +89,9 @@ class SoundManager {
     const ctx = this.getContext();
     if (!ctx) return;
 
-    // Two quick beeps
+    // Four short beeps
     for (let i = 0; i < 4; i++) {
-      this.playTone(880, 'square', 0.1, 0.1);
-      // We can't easily schedule playTone multiple times directly without passing time, 
-      // so let's just do a simple setTimeout for the alarm effect since it's just UI.
-      setTimeout(() => {
-        this.playTone(880, 'square', 0.1, 0.1);
-      }, i * 300);
+      setTimeout(() => this.playTone(880, 'square', 0.1, 0.1), i * 300);
     }
   }
 }

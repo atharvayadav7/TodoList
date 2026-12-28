@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   DndContext,
   closestCenter,
@@ -8,8 +8,8 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
-  DragEndEvent,
 } from '@dnd-kit/core';
+import type { DragEndEvent } from '@dnd-kit/core';
 import {
   arrayMove,
   SortableContext,
@@ -20,12 +20,17 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import styles from './TaskList.module.css';
 import { soundManager } from '@/utils/soundManager';
+import { useStoredState } from '@/hooks/useStoredState';
 
 interface Task {
   id: string;
   text: string;
   completed: boolean;
 }
+
+const NO_TASKS: Task[] = [];
+const isTaskList = (v: unknown): v is Task[] =>
+  Array.isArray(v) && v.every((t) => typeof t?.id === 'string' && typeof t?.text === 'string');
 
 interface SortableTaskProps {
   task: Task;
@@ -95,9 +100,8 @@ function SortableTaskItem({ task, onToggle, onRemove }: SortableTaskProps) {
 }
 
 export default function TaskList() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useStoredState('daily-desk:tasks', NO_TASKS, isTaskList);
   const [newTask, setNewTask] = useState('');
-  const [isLoaded, setIsLoaded] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -110,42 +114,24 @@ export default function TaskList() {
     })
   );
 
-  useEffect(() => {
-    const savedTasks = localStorage.getItem('arrakis_tasks');
-    if (savedTasks) {
-      try {
-        setTasks(JSON.parse(savedTasks));
-      } catch (e) {
-        console.error('Failed to parse tasks', e);
-      }
-    }
-    setIsLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    if (isLoaded) {
-      localStorage.setItem('arrakis_tasks', JSON.stringify(tasks));
-    }
-  }, [tasks, isLoaded]);
-
   const addTask = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTask.trim()) return;
     
     soundManager.playClick();
     const task: Task = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       text: newTask.trim(),
       completed: false,
     };
     
-    setTasks([...tasks, task]);
+    setTasks((all) => [...all, task]);
     setNewTask('');
   };
 
   const removeTask = (id: string) => {
     soundManager.playClick();
-    setTasks(tasks.filter(t => t.id !== id));
+    setTasks((all) => all.filter((t) => t.id !== id));
   };
 
   const toggleTask = (id: string, currentlyCompleted: boolean) => {
@@ -155,7 +141,7 @@ export default function TaskList() {
       soundManager.playClick();
     }
 
-    setTasks(tasks.map(t => 
+    setTasks((all) => all.map((t) =>
       t.id === id ? { ...t, completed: !t.completed } : t
     ));
   };
@@ -174,8 +160,6 @@ export default function TaskList() {
     }
   };
 
-  if (!isLoaded) return null;
-
   return (
     <div className={`widget widget-light ${styles.taskListContainer}`}>
       <div className={styles.header}>
@@ -190,10 +174,11 @@ export default function TaskList() {
           type="text"
           className={styles.taskInput}
           placeholder="New task..."
+          aria-label="New task"
           value={newTask}
           onChange={(e) => setNewTask(e.target.value)}
         />
-        <button type="submit" className={`pill-button widget-dark ${styles.addBtn}`}>
+        <button type="submit" className={`pill-button widget-dark ${styles.addBtn}`} aria-label="Add task">
           +
         </button>
       </form>

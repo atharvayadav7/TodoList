@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import styles from './StickyNote.module.css';
 import { soundManager } from '@/utils/soundManager';
+import { useStoredState } from '@/hooks/useStoredState';
 
 interface Note {
   id: string;
@@ -11,49 +12,36 @@ interface Note {
   text: string;
 }
 
+const NO_NOTES: Note[] = [];
+const isNoteList = (v: unknown): v is Note[] =>
+  Array.isArray(v) && v.every((n) => typeof n?.id === 'string' && typeof n?.text === 'string' && Number.isFinite(n?.x) && Number.isFinite(n?.y));
+
 export default function NoteManager() {
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('arrakis_notes');
-    if (saved) {
-      try { setNotes(JSON.parse(saved)); } catch(e){}
-    }
-    setIsLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    if (isLoaded) {
-      localStorage.setItem('arrakis_notes', JSON.stringify(notes));
-    }
-  }, [notes, isLoaded]);
+  const [notes, setNotes] = useStoredState('daily-desk:notes', NO_NOTES, isNoteList);
 
   const addNote = () => {
     soundManager.playClick();
     const newNote: Note = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       x: window.innerWidth / 2 - 100,
       y: window.innerHeight / 2 - 100,
       text: ''
     };
-    setNotes([...notes, newNote]);
+    setNotes((all) => [...all, newNote]);
   };
 
   const updateNote = (id: string, text: string) => {
-    setNotes(notes.map(n => n.id === id ? { ...n, text } : n));
+    setNotes((all) => all.map(n => n.id === id ? { ...n, text } : n));
   };
 
   const updatePosition = (id: string, x: number, y: number) => {
-    setNotes(notes.map(n => n.id === id ? { ...n, x, y } : n));
+    setNotes((all) => all.map(n => n.id === id ? { ...n, x, y } : n));
   };
 
   const deleteNote = (id: string) => {
     soundManager.playClick();
-    setNotes(notes.filter(n => n.id !== id));
+    setNotes((all) => all.filter(n => n.id !== id));
   };
-
-  if (!isLoaded) return null;
 
   return (
     <>
@@ -124,13 +112,14 @@ function StickyNote({ note, onUpdate, onMove, onDelete }: {
         <div className={styles.dragIndicator}>
           <div className={styles.dot}></div><div className={styles.dot}></div><div className={styles.dot}></div>
         </div>
-        <button className={styles.deleteBtn} onClick={onDelete}>X</button>
+        <button className={styles.deleteBtn} onClick={onDelete} aria-label="Delete note">X</button>
       </div>
       <textarea 
         className={styles.textarea}
         value={note.text}
         onChange={(e) => onUpdate(e.target.value)}
         placeholder="Type here..."
+        aria-label="Note text"
       />
     </div>
   );

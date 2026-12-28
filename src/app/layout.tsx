@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Arrakis Tasks",
-  description: "A Dune-themed, boxy Pomodoro timer and To-Do list.",
+  title: "Daily Desk",
+  description: "Tasks, sticky notes, a focus timer and a drawing layer on one page. No account needed.",
 };
 
 export default function RootLayout({
