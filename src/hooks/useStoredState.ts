@@ -7,9 +7,15 @@ const CHANGED = 'daily-desk:changed';
 // Used when the browser refuses to store data, for example in some private windows.
 const memory = new Map<string, string>();
 
+// Keys from before version 1.0, so that tasks and notes saved back then still show up.
+const OLD_KEYS: Record<string, string> = {
+  'daily-desk:tasks': 'arrakis_tasks',
+  'daily-desk:notes': 'arrakis_notes',
+};
+
 const read = (key: string): string | null => {
   try {
-    return localStorage.getItem(key) ?? memory.get(key) ?? null;
+    return localStorage.getItem(key) ?? memory.get(key) ?? (OLD_KEYS[key] ? localStorage.getItem(OLD_KEYS[key]) : null);
   } catch {
     return memory.get(key) ?? null;
   }

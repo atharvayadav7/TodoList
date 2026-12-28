@@ -2,6 +2,8 @@
 
 Tasks, sticky notes, a focus timer and a drawing layer, all on one page. No account: everything stays in your browser.
 
+**[Try it online](https://todo-list-two-chi-39.vercel.app)**
+
 [![CI](https://github.com/atharvayadav7/TodoList/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvayadav7/TodoList/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
