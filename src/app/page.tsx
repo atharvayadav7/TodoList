@@ -19,7 +19,7 @@ export default function Home() {
       <header className={styles.header}>
         <div className={styles.headerLeft}>
           <div className={styles.headerDot}></div>
-          <h1 className={styles.title}>NOTHING JAM</h1>
+          <h1 className={styles.title}>DAILY DESK</h1>
         </div>
         <button 
           className={`pill-button widget-${theme === 'dark' ? 'light' : 'dark'}`}

@@ -3,59 +3,50 @@
 import { useState, useEffect } from 'react';
 import styles from './Timer.module.css';
 import { soundManager } from '@/utils/soundManager';
+import { formatTime, secondsLeft } from '@/utils/timer';
 
 const WORK_TIME = 25 * 60;
 const BREAK_TIME = 5 * 60;
 
 export default function Timer() {
   const [timeLeft, setTimeLeft] = useState(WORK_TIME);
-  const [isRunning, setIsRunning] = useState(false);
+  const [endsAt, setEndsAt] = useState<number | null>(null); // clock time at which the running timer ends
   const [isWorkMode, setIsWorkMode] = useState(true);
+  const isRunning = endsAt !== null;
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (isRunning && timeLeft > 0) {
-      interval = setInterval(() => {
-        setTimeLeft((prev) => prev - 1);
-        soundManager.playTick(); // Tick sound every second
-      }, 1000);
-    } else if (timeLeft === 0 && isRunning) {
-      // Auto-switch mode when timer hits 0
-      soundManager.playAlarm(); // Alarm sound
-      setIsRunning(false);
-      if (isWorkMode) {
-        setIsWorkMode(false);
-        setTimeLeft(BREAK_TIME);
-      } else {
-        setIsWorkMode(true);
-        setTimeLeft(WORK_TIME);
+    if (endsAt === null) return;
+    const interval = setInterval(() => {
+      const left = secondsLeft(endsAt, Date.now());
+      if (left > 0) {
+        setTimeLeft(left);
+        soundManager.playTick();
+        return;
       }
-    }
+      soundManager.playAlarm();
+      setEndsAt(null);
+      setIsWorkMode(!isWorkMode);
+      setTimeLeft(isWorkMode ? BREAK_TIME : WORK_TIME);
+    }, 1000);
     return () => clearInterval(interval);
-  }, [isRunning, timeLeft, isWorkMode]);
+  }, [endsAt, isWorkMode]);
 
   const toggleTimer = () => {
     soundManager.playClick();
-    setIsRunning(!isRunning);
+    setEndsAt(isRunning ? null : Date.now() + timeLeft * 1000);
   };
 
   const resetTimer = () => {
     soundManager.playClick();
-    setIsRunning(false);
+    setEndsAt(null);
     setTimeLeft(isWorkMode ? WORK_TIME : BREAK_TIME);
   };
 
   const switchMode = (toWork: boolean) => {
     soundManager.playClick();
-    setIsRunning(false);
+    setEndsAt(null);
     setIsWorkMode(toWork);
     setTimeLeft(toWork ? WORK_TIME : BREAK_TIME);
-  };
-
-  const formatTime = (seconds: number) => {
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
-    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
   return (

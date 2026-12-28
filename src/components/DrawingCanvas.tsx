@@ -24,7 +24,7 @@ export default function DrawingCanvas() {
         const ctx = canvas.getContext('2d');
         let imgData: ImageData | null = null;
         if (ctx && canvas.width > 0) {
-           try { imgData = ctx.getImageData(0, 0, canvas.width, canvas.height); } catch(e){}
+           try { imgData = ctx.getImageData(0, 0, canvas.width, canvas.height); } catch { /* the drawing can't be read back: start empty */ }
         }
 
         canvas.width = rect.width * dpr;

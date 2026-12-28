@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daily Desk
 
-## Getting Started
+Tasks, sticky notes, a focus timer and a drawing layer, all on one page. No account: everything stays in your browser.
 
-First, run the development server:
+[![CI](https://github.com/atharvayadav7/TodoList/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvayadav7/TodoList/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+![The desk with a timer, a task list and a sticky note](docs/desk.png)
+
+## What it does
+
+- **Tasks** that you can tick off and drag into order, with the mouse or the keyboard.
+- **Sticky notes** that you can place anywhere on the page.
+- **Focus timer** with 25 minutes of work and 5 minutes of break. It follows the clock, so it stays right when the tab is in the background.
+- **Drawing layer** for quick sketches over the whole page.
+- **Light and dark mode**. It follows your system until you choose one.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
+git clone https://github.com/atharvayadav7/TodoList.git
+cd TodoList
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>. The first build downloads the Geist fonts, so it needs an internet connection.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Good to know
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Tasks, notes and the theme are kept in the browser's local storage. Clearing the site data deletes them.
+- Drawings are not saved: they disappear when you reload the page.
+- The timer starts again at 25:00 after a reload.
 
-## Learn More
+## Development
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Built with Next.js, React, TypeScript and dnd-kit. Bug reports and pull requests are welcome.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)

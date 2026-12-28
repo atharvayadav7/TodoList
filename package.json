@@ -1,29 +1,49 @@
 {
-  "name": "todo-list",
-  "version": "0.1.0",
+  "name": "daily-desk",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "next": "16.2.4",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "description": "Tasks, sticky notes, a focus timer and a drawing layer on one page. No account, all data stays in the browser.",
+  "license": "MIT",
+  "author": "Atharva Yadav",
+  "homepage": "https://github.com/atharvayadav7/TodoList#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atharvayadav7/TodoList.git"
+  },
+  "keywords": [
+    "todo",
+    "pomodoro",
+    "sticky-notes",
+    "nextjs",
+    "react"
+  ],
+  "engines": {
+    "node": ">=22.12"
   }
 }
